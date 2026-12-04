@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Website</title>
+
+    <style>
+        /* BASIC STYLING */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6ff;
+            color: #222;
+        }
+
+        /* NAVIGATION BAR */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: #24245c;
+            color: white;
+        }
+
+        nav h2 {
+            animation: slideRight 1s ease;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffcc70;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            padding: 65px 20px;
+            background: linear-gradient(120deg, #667eea, #764ba2);
+            color: white;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        /* BUTTON TRANSITION */
+        .btn {
+            background: #ffcc70;
+            color: #222;
+            border: none;
+            padding: 13px 28px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .btn:hover {
+            background: white;
+            transform: scale(1.12) translateY(-4px);
+            box-shadow: 0 8px 20px #2225;
+        }
+
+        /* PRODUCT SECTION */
+        .products {
+            padding: 55px 8%;
+            text-align: center;
+        }
+
+        .products h2 {
+            font-size: 30px;
+            margin-bottom: 35px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        /* PRODUCT CARDS */
+        .card {
+            width: 280px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px #0002;
+            transition: transform 0.4s, box-shadow 0.4s;
+            animation: slideUp 1s ease both;
+        }
+
+        .card:hover {
+            transform: translateY(-12px) rotate(2deg) scale(1.04);
+            box-shadow: 0 15px 30px #0003;
+        }
+
+        /* IMAGE TRANSFORM */
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.5s ease;
+        }
+
+        .card img:hover {
+            transform: scale(1.1) rotate(-3deg);
+        }
+
+        .card h3 {
+            margin: 15px 0 10px;
+        }
+
+        .card p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        /* FLOATING ANIMATION */
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* KEYFRAME ANIMATIONS */
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideRight {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #24245c;
+            color: white;
+            margin-top: 30px;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .card {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <h2>✨ StyleZone</h2>
+
+        <div>
+            <a href="#home">Home</a>
+            <a href="#products">Products</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <h1>Welcome to StyleZone</h1>
+
+        <p>Explore amazing products with beautiful animations!</p>
+
+        <button class="btn"
+            onclick="alert('Welcome to StyleZone!')">
+            Explore Now
+        </button>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="products" id="products">
+
+        <h2>Our Featured Products</h2>
+
+        <div class="container">
+
+            <div class="card">
+                <img class="floating"
+                src="headphones.jpeg"
+                alt="Headphones">
+
+                <h3>Wireless Headphones</h3>
+
+                <p>Enjoy high-quality sound and comfort.</p>
+
+                <button class="btn">Buy Now</button>
+            </div>
+
+            <div class="card">
+                <img class="floating"
+                src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"
+                alt="Smart Watch">
+
+                <h3>Smart Watch</h3>
+
+                <p>Stay connected with smart technology.</p>
+
+                <button class="btn">Buy Now</button>
+            </div>
+
+            <div class="card">
+                <img class="floating"
+                src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
+                alt="Sports Shoes">
+
+                <h3>Sports Shoes</h3>
+
+                <p>Comfortable shoes for everyday use.</p>
+
+                <button class="btn">Buy Now</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <p>© 2026 StyleZone | Designed Using HTML and CSS</p>
+    </footer>
+
+</body>
+</html>

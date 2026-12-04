@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>City College | Student Notice Board</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="header">
+    <div class="container">
+      <h1>City College Notice Board</h1>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#notices">Notices</a></li>
+          <li><a href="#downloads">Downloads</a></li>
+          <li><a href="#helpdesk">Helpdesk</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <section id="notices" class="panel" aria-labelledby="notices-heading">
+      <h2 id="notices-heading">Latest Updates (Updated Dec 2026)</h2>
+      <p>Semester examination timetables have been published. Please verify your subject codes before downloading hall tickets.</p>
+    </section>
+
+    <section id="downloads" class="panel" aria-labelledby="downloads-heading">
+      <h2 id="downloads-heading">Academic Resources</h2>
+      <ul class="link-list">
+        <!-- Fixed broken link from old/missing exam-schedule.html to active timetable.pdf -->
+        <li><a href="timetable.pdf">Examination Timetable (PDF)</a></li>
+        <li><a href="academic-calendar.html">2026–27 Academic Calendar</a></li>
+      </ul>
+    </section>
+
+    <section id="helpdesk" class="panel" aria-labelledby="helpdesk-heading">
+      <h2 id="helpdesk-heading">Student Helpdesk</h2>
+      <p>For timetable or registration queries, visit Room 104 or write to <a href="mailto:helpdesk@citycollege.edu.in">helpdesk@citycollege.edu.in</a>.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 City College. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

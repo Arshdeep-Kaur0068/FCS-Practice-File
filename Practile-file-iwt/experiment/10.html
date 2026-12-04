@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>College | Accessible Student Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f6f9;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        /* Skip navigation link */
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 10px;
+            background: white;
+            color: #173b67;
+            padding: 10px;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            left: 10px;
+        }
+
+        /* Header */
+        header {
+            background-color: #173b67;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #24558c;
+            padding: 15px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Keyboard focus indicator */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid #ffbf47;
+            outline-offset: 3px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 25px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        h2 {
+            color: #173b67;
+        }
+
+        /* Dashboard cards */
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 180px;
+            background: #eaf1fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        /* Image */
+        .college-image {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* Form */
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #666;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #24558c;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            margin-top: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #173b67;
+        }
+
+        .help-text {
+            font-size: 14px;
+            color: #444;
+        }
+
+        #feedbackMessage {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        footer {
+            background: #173b67;
+            color: white;
+            text-align: center;
+            padding: 18px;
+        }
+
+        @media (max-width: 600px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Skip link for keyboard and screen reader users -->
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <!-- Website header -->
+    <header>
+        <h1>College Student Portal</h1>
+        <p>Welcome to Your Student Dashboard</p>
+    </header>
+
+    <!-- Accessible navigation -->
+    <nav aria-label="Main navigation">
+        <ul>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#courses">My Courses</a></li>
+            <li><a href="#announcements">Announcements</a></li>
+            <li><a href="#feedback">Feedback</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main content -->
+    <main id="main-content" tabindex="-1">
+
+        <!-- Dashboard -->
+        <section id="dashboard" aria-labelledby="dashboard-heading">
+
+            <h2 id="dashboard-heading">Student Dashboard</h2>
+
+            <p><strong>Student Name:</strong> Arshdeep Kaur</p>
+            <p><strong>Roll Number:</strong> 2610990068</p>
+            <p><strong>Department:</strong> Computer Science</p>
+
+            <div class="cards">
+
+                <article class="card">
+                    <h3>Courses</h3>
+                    <p>5 Enrolled</p>
+                </article>
+
+                <article class="card">
+                    <h3>Attendance</h3>
+                    <p>85%</p>
+                </article>
+
+                <article class="card">
+                    <h3>Assignments</h3>
+                    <p>2 Pending</p>
+                </article>
+
+            </div>
+
+            <button type="button" onclick="showDashboardMessage()">
+                View Dashboard
+            </button>
+
+            <p id="dashboardMessage" role="status"
+               aria-live="polite"></p>
+
+        </section>
+
+        <!-- College image -->
+        <section aria-labelledby="college-heading">
+
+            <h2 id="college-heading">Our College</h2>
+
+            <img
+                src="image2.jpg"
+                alt="College campus building with classrooms and green surroundings"
+                class="college-image"
+                width="600"
+                height="350"
+            >
+
+            <p>
+                College provides quality education and practical
+                learning opportunities for students.
+            </p>
+
+        </section>
+
+        <!-- Courses -->
+        <section id="courses" aria-labelledby="courses-heading">
+
+            <h2 id="courses-heading">My Courses</h2>
+
+            <ul>
+                <li>Computer Programming</li>
+                <li>Web Development</li>
+                <li>Mathematics</li>
+                <li>Computer Fundamentals</li>
+                <li>Digital Electronics</li>
+            </ul>
+
+        </section>
+
+        <!-- Announcements -->
+        <section id="announcements"
+                 aria-labelledby="announcement-heading">
+
+            <h2 id="announcement-heading">College Announcements</h2>
+
+            <article>
+                <h3>Examination Notice</h3>
+                <p>Semester examinations will begin next month.</p>
+            </article>
+
+            <article>
+                <h3>Workshop Announcement</h3>
+                <p>A Web Development workshop will be conducted this Friday.</p>
+            </article>
+
+        </section>
+
+        <!-- Feedback form -->
+        <section id="feedback" aria-labelledby="feedback-heading">
+
+            <h2 id="feedback-heading">Student Feedback Form</h2>
+
+            <p>Fields marked with * are compulsory.</p>
+
+            <form id="feedbackForm">
+
+                <label for="studentName">
+                    Student Name *
+                </label>
+
+                <input
+                    type="text"
+                    id="studentName"
+                    name="studentName"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                >
+
+                <label for="email">
+                    Email Address *
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="subject">
+                    Feedback Subject *
+                </label>
+
+                <select id="subject" name="subject" required>
+                    <option value="">Select a subject</option>
+                    <option value="teaching">Teaching</option>
+                    <option value="infrastructure">Infrastructure</option>
+                    <option value="library">Library</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <label for="comments">
+                    Your Feedback *
+                </label>
+
+                <textarea
+                    id="comments"
+                    name="comments"
+                    rows="5"
+                    placeholder="Write your feedback here"
+                    required
+                    aria-describedby="feedback-help"
+                ></textarea>
+
+                <p id="feedback-help" class="help-text">
+                    Please describe your experience with the college.
+                </p>
+
+                <button type="submit">
+                    Submit Feedback
+                </button>
+
+                <button type="reset">
+                    Clear Form
+                </button>
+
+            </form>
+
+            <!-- Accessible feedback message -->
+            <p id="feedbackMessage"
+               role="status"
+               aria-live="polite"></p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 ABC College. All Rights Reserved.</p>
+        <p>Student Portal | Accessible Education for Everyone</p>
+    </footer>
+
+    <script>
+
+        // Dashboard button message
+        function showDashboardMessage() {
+            document.getElementById("dashboardMessage").textContent =
+                "Your dashboard is ready!";
+        }
+
+        // Feedback form submission
+        document.getElementById("feedbackForm").addEventListener(
+            "submit", function(event) {
+
+                event.preventDefault();
+
+                document.getElementById("feedbackMessage").textContent =
+                    "Thank you! Your feedback has been submitted successfully.";
+
+                this.reset();
+            }
+        );
+
+        // Clear old success message when form is reset
+        document.getElementById("feedbackForm").addEventListener(
+            "reset", function() {
+                document.getElementById("feedbackMessage").textContent = "";
+            }
+        );
+
+    </script>
+
+</body>
+</html>
