@@ -1,0 +1,35 @@
+
+/* External CSS */
+
+/* Styling the main heading */
+h1 {
+    font-size: 36px;
+}
+
+/* Styling paragraphs */
+p {
+    color: #555555;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+/* Styling buttons */
+button {
+    background-color: #183153;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Button hover effect */
+button:hover {
+    background-color: #3266a8;
+}
+
+/* Styling list items */
+li {
+    padding: 6px;
+    color: #444444;
+}

@@ -1,0 +1,161 @@
+
+/* RESET DEFAULT STYLING */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* HEADER */
+header {
+    background-color: #123c69;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+/* NAVIGATION */
+nav {
+    background-color: #0b2545;
+    padding: 15px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #ffcc70;
+}
+
+/* HERO SECTION */
+.hero {
+    background-color: #dceeff;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.hero h2 {
+    color: #123c69;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 20px;
+}
+
+/* BUTTON */
+.btn {
+    display: inline-block;
+    background-color: #123c69;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #0b2545;
+}
+
+/* ABOUT SECTION */
+.about {
+    padding: 45px 10%;
+    text-align: center;
+}
+
+.about h2,
+.courses h2,
+.contact h2 {
+    color: #123c69;
+    margin-bottom: 20px;
+}
+
+/* COURSES SECTION */
+.courses {
+    padding: 40px 10%;
+    background-color: white;
+}
+
+.courses h2 {
+    text-align: center;
+}
+
+.course-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.course-card {
+    background-color: #f4f6f9;
+    padding: 25px;
+    width: 280px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px #0002;
+}
+
+.course-card h3 {
+    color: #123c69;
+    margin-bottom: 10px;
+}
+
+/* CONTACT SECTION */
+.contact {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* FOOTER */
+footer {
+    background-color: #0b2545;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+
+    nav ul {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .hero h2 {
+        font-size: 25px;
+    }
+
+    .course-card {
+        width: 100%;
+    }
+
+}
